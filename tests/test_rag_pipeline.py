@@ -1,10 +1,13 @@
-import os
 import sys
+from unittest.mock import MagicMock
 
-import numpy as np
+# Mock heavy dependencies before importing main
+sys.modules.setdefault("sentence_transformers", MagicMock())
+sys.modules.setdefault("openai", MagicMock())
+sys.modules.setdefault("pypdf", MagicMock())
+sys.modules.setdefault("dotenv", MagicMock())
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
+import numpy as np  # noqa: E402
 from main import chunk_text, cosine_similarity  # noqa: E402
 
 
