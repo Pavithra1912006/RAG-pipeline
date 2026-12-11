@@ -1,10 +1,11 @@
-import numpy as np
-import sys
 import os
+import sys
+
+import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from main import chunk_text, cosine_similarity
+from main import chunk_text, cosine_similarity  # noqa: E402
 
 
 def test_chunk_text_basic():

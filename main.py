@@ -22,7 +22,7 @@ def chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) 
     words = text.split()
     chunks, i = [], 0
     while i < len(words):
-        chunks.append(" ".join(words[i : i + size]))
+        chunks.append(" ".join(words[i:i + size]))
         i += size - overlap
     return chunks
 
@@ -36,7 +36,8 @@ def cosine_similarity(query_vec: np.ndarray, corpus_vecs: np.ndarray) -> np.ndar
     return corpus_vecs @ query_vec
 
 
-def retrieve(query: str, chunks: list[str], corpus_vecs: np.ndarray, model: SentenceTransformer, top_k: int = TOP_K) -> list[str]:
+def retrieve(query: str, chunks: list[str], corpus_vecs: np.ndarray,
+             model: SentenceTransformer, top_k: int = TOP_K) -> list[str]:
     query_vec = embed([query], model)[0]
     scores = cosine_similarity(query_vec, corpus_vecs)
     top_indices = np.argsort(scores)[::-1][:top_k]
